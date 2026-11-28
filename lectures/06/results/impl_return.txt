@@ -1,0 +1,13 @@
+[server] glossary: コマンドで起動（uv run python -m app.mcp_server）
+[server] fetch: コマンドで起動（uvx mcp-server-fetch==2026.11.11 --no-readability-js）
+[server] aws: URL に接続（https://knowledge-mcp.global.api.aws）
+[model] gemini-3.5-flash-lite
+[tools] MCP サーバー（app/mcp_servers.json）
+第99回はありません。この講座は第1回〜第13回までの構成となっています。
+
+第1回〜第13回の中から、クイズを出したい回を指定していただけますか？
+
+--- trace ---
+[tool call]   glossary_make_quiz({'lecture': 99})
+[tool return] glossary_make_quiz -> 第99回はありません。この講座は第1回〜第13回です。1〜13 の回を指定してください。…
+[usage] 入力 5,718 tokens / 出力 61 tokens / モデル応答 2 回
