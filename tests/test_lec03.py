@@ -18,7 +18,13 @@ def test_make_quiz_picks_a_term_of_the_lecture():
 
 
 def test_make_quiz_reports_missing_lecture():
-    assert "用語集にありません" in tools.make_quiz(0)
+    assert "用語集にありません" in tools.make_quiz(12)  # 講座にはあるが、用語集に用語がない回
+
+
+def test_make_quiz_reports_out_of_range_lecture():
+    # 第6回 宿題（実装）: 講座にない回は、範囲を添えて返す
+    for lecture in (0, 99):
+        assert "第1回〜第13回" in tools.make_quiz(lecture)
 
 
 def test_save_learning_log_writes_markdown(tmp_path, monkeypatch):
