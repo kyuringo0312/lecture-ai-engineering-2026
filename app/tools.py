@@ -16,6 +16,7 @@ from app.config import api_error_message
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 LOG_DIR = Path(__file__).resolve().parent.parent / "learning_log"
 MAX_RESULTS = 3
+LAST_LECTURE = 13  # 講座の回数（全13回）
 
 
 @cache
@@ -92,6 +93,9 @@ def make_quiz(lecture: int) -> str:
     クイズを求められたときに使う。返り値の question を出題し、answer は
     利用者が答えたあとの答え合わせに使う（出題と同時に answer を見せない）。
     """
+    # 第6回 宿題（実装）: 講座にない回は、範囲を添えて分かりやすく返す（例外にせず、モデルが言い直せるようにする）
+    if not 1 <= lecture <= LAST_LECTURE:
+        return f"第{lecture}回はありません。この講座は第1回〜第{LAST_LECTURE}回です。1〜{LAST_LECTURE} の回を指定してください。"
     terms = [t for t in load_glossary() if t["lecture"] == lecture]
     if not terms:
         available = sorted({t["lecture"] for t in load_glossary()})
