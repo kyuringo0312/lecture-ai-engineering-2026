@@ -4,7 +4,7 @@
 set -eu
 source "$(dirname "$0")/lec07_common.sh"
 Q='LoRAとは何か1文で教えて'
-logs_to step5_logs 30m
+logs_to step5_logs 90m
 (cd "$TF" && terraform state list | grep -vc '^data\.' | sed 's/^/管理しているリソース数（data を除く）: /' | tee "$R/basic_resource_count.txt")
 plan_to basic_plan_nochange
 # 実装: 変更前（nova-lite）

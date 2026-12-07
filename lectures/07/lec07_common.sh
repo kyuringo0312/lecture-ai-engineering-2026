@@ -8,7 +8,7 @@ mkdir -p "$R"
 MASK='s/[0-9]{12}/<ACCOUNT_ID>/g; s/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/<EMAIL>/g; s/[a-z0-9]{10}\.execute-api/<API_ID>.execute-api/g; s/d[a-z0-9]{12,14}\.cloudfront\.net/<CF_DOMAIN>.cloudfront.net/g; s/us-east-1_[A-Za-z0-9]+/us-east-1_<POOL_ID>/g'
 mask() { sed -E "$MASK"; }
 # plan を保存し，伏せ字にした表示を results/<名前>.txt に書く
-plan_to() { (cd "$TF" && terraform plan -input=false -out=day7.tfplan -no-color > /dev/null && terraform show -no-color day7.tfplan | mask > "$R/$1.txt"); grep -E '^Plan:|No changes' "$R/$1.txt"; grep -E '^  # ' "$R/$1.txt"; }
+plan_to() { (cd "$TF" && terraform plan -input=false -out=day7.tfplan -no-color > /dev/null && terraform show -no-color day7.tfplan | mask > "$R/$1.txt"); grep -E '^Plan:|No changes' "$R/$1.txt"; grep -E '^  # ' "$R/$1.txt" || true; }
 # API Gateway を通さずに Lambda を直接呼ぶ（認証は IAM．画面と同じ形の body を渡す）
 ask_lambda() {  # ask_lambda <名前> <質問>
   body=$(python3 -c 'import json,sys; print(json.dumps({"body": json.dumps({"message": sys.argv[1], "conversationHistory": []}, ensure_ascii=False)}, ensure_ascii=False))' "$2")
