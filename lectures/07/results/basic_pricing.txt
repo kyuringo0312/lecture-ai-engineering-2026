@@ -1,0 +1,15 @@
+USE1-Nova2.0Lite-Customization-Training | $0.00378 per 1K tokens for USE1-Nova2.0Lite-Customization-Training in US East (N. Virginia) | 0.0037800000 / 1K tokens
+USE1-Nova2.0Lite-cache-read-input-token-count-custom-model | $0.000075 per 1K tokens for USE1-Nova2.0Lite-cache-read-input-token-count-custom-model in US East (N. Virginia) | 0.0000750000 / 1K tokens
+USE1-Nova2.0Lite-cache-write-input-token-count-cross-region-global | $0.00 per 1K token for Nova2.0Lite-cache-write-input-token-count-cross-region-global in US East (N. Virginia) | 0.0000000000 / 1K tokens
+USE1-Nova2.0Lite-cache-write-input-token-count-priority-cross-region-global | $0.00 per 1K token for Nova2.0Lite-cache-write-input-token-count-priority-cross-region-global in US East (N. Virginia) | 0.0000000000 / 1K tokens
+USE1-Nova2.0Lite-input-tokens-batch | $0.000165 per 1K tokens for USE1-Nova2.0Lite-input-tokens-batch in US East (N. Virginia) | 0.0001650000 / 1K tokens
+USE1-Nova2.0Lite-input-tokens-cross-region-global-batch | $0.00015 per 1K token for Nova2.0Lite-input-tokens-cross-region-global-batch in US East (N. Virginia) | 0.0001500000 / 1K tokens
+USE1-Nova2.0Lite-input-tokens-priority | $0.0005775 per 1K tokens for USE1-Nova2.0Lite-input-tokens-priority in US East (N. Virginia) | 0.0005775000 / 1K tokens
+USE1-Nova2.0Lite-nova-grounding | $0.03 per Request for Nova2.0Lite-nova-grounding in US East (N. Virginia) | 0.0300000000 / Requests
+USE1-Nova2.0Lite-output-tokens-batch | $0.001375 per 1K tokens for USE1-Nova2.0Lite-output-tokens-batch in US East (N. Virginia) | 0.0013750000 / 1K tokens
+USE1-Nova2.0Lite-output-tokens-flex-cross-region-global | $0.00125 per 1K token for Nova2.0Lite-output-tokens-flex-cross-region-global in US East (N. Virginia) | 0.0012500000 / 1K tokens
+USE1-Nova2.0Lite-output-tokens-priority-cross-region-global | $0.004375 per 1K token for Nova2.0Lite-output-tokens-priority-cross-region-global in US East (N. Virginia) | 0.0043750000 / 1K tokens
+USE1-NovaLite-Customization-Training | $0.002 per 1K tokens for Nova Lite-Customization-Training in US East (N. Virginia) | 0.0020000000 / 1K tokens
+USE1-NovaLite-ProvisionedThroughput-6months-ModelUnits | $30.25 per hour for USE1-NovaLite-ProvisionedThroughput-6months-ModelUnits in US East (N. Virginia) | 30.2500000000 / hour
+USE1-NovaLite-input-tokens-custom-model | $0.00006 per 1K tokens for USE1-NovaLite-input-tokens-custom-model in US East (N. Virginia) | 0.0000600000 / 1K tokens
+USE1-NovaLite-output-tokens | $0.00024 per 1K tokens for Nova Lite-output-tokens in us-east-1 (N. Virginia) | 0.0002400000 / 1K tokens
