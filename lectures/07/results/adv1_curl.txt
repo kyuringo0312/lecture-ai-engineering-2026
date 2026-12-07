@@ -1,0 +1,3 @@
+[ok] HTTP 200: '桃から生まれた桃太郎が、犬・猿・キジを仲間にして鬼ヶ島へ行き、見事に鬼を退治して宝物を持って村へ帰りました。' usage={'promptTokenCount': 9, 'candidatesTokenCount': 37, 'totalTokenCount': 46, 'promptTokensDetails': [{'modality': 'TEXT', 'tokenCount': 9}], 'serviceTier': 'standard'}
+[wrong_model] HTTP 404: NOT_FOUND models/gemini-0.0-none is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available m
+[no_key] HTTP 403: PERMISSION_DENIED Permission denied on the service.
