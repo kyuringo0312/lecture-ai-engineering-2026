@@ -80,6 +80,8 @@ resource "aws_lambda_function" "chat" {
 
   filename         = data.archive_file.chat_lambda.output_path
   source_code_hash = data.archive_file.chat_lambda.output_base64sha256
+  # 第7回 宿題（発展2）: 変更のたびに新しいバージョンを作る
+  publish = true
 
   environment {
     variables = {

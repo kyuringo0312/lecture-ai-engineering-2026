@@ -52,3 +52,8 @@ output "cloudfront_distribution_id" {
   description = "CloudFront ディストリビューション ID（キャッシュ削除などに使う）"
   value       = aws_cloudfront_distribution.website.id
 }
+
+# 第7回 宿題（発展2）
+output "chat_lambda_latest_version" {
+  value = aws_lambda_function.chat.version
+}
