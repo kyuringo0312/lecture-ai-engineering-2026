@@ -1,0 +1,2 @@
+status 200
+LoRA（Low-Rank Adaptation）は、大規模言語モデルを高効率かつ少ない計算リソースで微調整するための技術です。
