@@ -1,0 +1,9 @@
+diff --git a/simplechat/lambda/index.py b/simplechat/lambda/index.py
+index c8cc79a..0e4007f 100644
+--- a/simplechat/lambda/index.py
++++ b/simplechat/lambda/index.py
+@@ -194,3 +194,3 @@ def lambda_handler(event, context):
+             "inferenceConfig": {
+-                "maxTokens": 512,
++                "maxTokens": 16,
+                 "stopSequences": [],
