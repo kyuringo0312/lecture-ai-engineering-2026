@@ -1,0 +1,71 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+-/+ destroy and then create replacement
++/- create replacement and then destroy
+
+Terraform will perform the following actions:
+
+  # aws_api_gateway_deployment.chatbot must be replaced
++/- resource "aws_api_gateway_deployment" "chatbot" {
+      ~ created_date = "2026-12-07T03:47:35Z" -> (known after apply)
+      ~ id           = "lyxqhz" -> (known after apply)
+      ~ triggers     = {
+          - "redeployment" = "a8bc52770475472f5e8e8f2480b7d4ec82569892"
+        } -> (known after apply) # forces replacement
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_integration.chat_post will be updated in-place
+  ~ resource "aws_api_gateway_integration" "chat_post" {
+        id                      = "agi-6doaazeumg-f8ekk5-POST"
+      ~ uri                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat/invocations" -> (known after apply)
+        # (18 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_stage.prod will be updated in-place
+  ~ resource "aws_api_gateway_stage" "prod" {
+      ~ deployment_id         = "lyxqhz" -> (known after apply)
+        id                    = "ags-6doaazeumg-prod"
+        tags                  = {}
+        # (15 unchanged attributes hidden)
+    }
+
+  # aws_lambda_alias.live will be created
+  + resource "aws_lambda_alias" "live" {
+      + arn              = (known after apply)
+      + function_name    = "simplechat-chat"
+      + function_version = (known after apply)
+      + id               = (known after apply)
+      + invoke_arn       = (known after apply)
+      + name             = "live"
+      + region           = "us-east-1"
+    }
+
+  # aws_lambda_function.chat will be updated in-place
+  ~ resource "aws_lambda_function" "chat" {
+        id                             = "simplechat-chat"
+      ~ publish                        = false -> true
+      ~ qualified_arn                  = "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:$LATEST" -> (known after apply)
+      ~ qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:$LATEST/invocations" -> (known after apply)
+        tags                           = {}
+      ~ version                        = "$LATEST" -> (known after apply)
+        # (28 unchanged attributes hidden)
+
+        # (4 unchanged blocks hidden)
+    }
+
+  # aws_lambda_permission.api_gateway must be replaced
+-/+ resource "aws_lambda_permission" "api_gateway" {
+      ~ id                  = "AllowAPIGatewayInvoke" -> (known after apply)
+      + qualifier           = "live" # forces replacement
+      + statement_id_prefix = (known after apply)
+        # (6 unchanged attributes hidden)
+    }
+
+Plan: 3 to add, 3 to change, 2 to destroy.
+
+Changes to Outputs:
+  + chat_lambda_latest_version = (known after apply)

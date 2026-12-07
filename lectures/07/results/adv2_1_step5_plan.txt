@@ -1,0 +1,22 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_lambda_alias.live will be updated in-place
+  ~ resource "aws_lambda_alias" "live" {
+      ~ function_version = "1" -> "2"
+        id               = "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live"
+        name             = "live"
+        # (5 unchanged attributes hidden)
+
+      - routing_config {
+          - additional_version_weights = {
+              - "2" = 0.1
+            } -> null
+        }
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
