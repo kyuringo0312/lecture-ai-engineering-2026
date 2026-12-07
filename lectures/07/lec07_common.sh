@@ -18,6 +18,6 @@ ask_lambda() {  # ask_lambda <名前> <質問>
 }
 logs_to() {  # logs_to <名前> <期間>
   (cd "$TF" && aws logs tail "/aws/lambda/$(terraform output -raw chat_lambda_function_name)" --since "${2:-10m}" \
-     --filter-pattern '?"Using model" ?"Bedrock response" ?REPORT ?Switching ?Error') | mask > "$R/$1.txt"; tail -n 6 "$R/$1.txt" | cut -c1-200
+     --filter-pattern '?"Using model" ?"Bedrock response" ?"Gemini response" ?REPORT ?Switching ?Error') | mask > "$R/$1.txt"; tail -n 6 "$R/$1.txt" | cut -c1-200
 }
 save() { (cd "$ROOT" && git add lectures/07/results && git commit -q -m "第7回: $1" && git push -q && echo "pushed: $1"); }

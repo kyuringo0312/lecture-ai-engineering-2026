@@ -1,0 +1,111 @@
+diff --git a/simplechat/lambda/index.py b/simplechat/lambda/index.py
+index c8cc79a..a6a12f5 100644
+--- a/simplechat/lambda/index.py
++++ b/simplechat/lambda/index.py
+@@ -3,6 +3,8 @@ import json
+ import os
+ import boto3
+ import re  # 正規表現モジュールをインポート
++import urllib.error
++import urllib.request
+ from datetime import datetime, timedelta, timezone
+ from botocore.config import Config
+ from botocore.exceptions import ClientError
+@@ -23,6 +25,43 @@ bedrock_region = None
+ # モデルID
+ MODEL_ID = os.environ.get("MODEL_ID", "us.amazon.nova-lite-v1:0")
+ 
++# 第7回 宿題（発展1）: GEMINI_SECRET_ARN があれば、Bedrock の代わりに Gemini API を呼ぶ
++GEMINI_SECRET_ARN = os.environ.get("GEMINI_SECRET_ARN", "")
++GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
++gemini_api_key = None  # 毎回 Secrets Manager を読まないように、Lambda が動いている間は覚えておく
++
++
++def get_gemini_api_key():
++    global gemini_api_key
++    if gemini_api_key is None:
++        secrets = boto3.client("secretsmanager", region_name=bedrock_region)
++        gemini_api_key = secrets.get_secret_value(SecretId=GEMINI_SECRET_ARN)["SecretString"].strip()
++    return gemini_api_key
++
++
++def invoke_gemini(messages):
++    """会話を Gemini の形式（役割 user／model、本文は parts）に直して generateContent を呼ぶ。"""
++    payload = {
++        "contents": [
++            {"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
++            for m in messages
++        ],
++        "generationConfig": {"maxOutputTokens": 512, "temperature": 0.7, "topP": 0.9},
++    }
++    request = urllib.request.Request(
++        GEMINI_URL.format(model=MODEL_ID),
++        data=json.dumps(payload).encode("utf-8"),
++        headers={"Content-Type": "application/json", "x-goog-api-key": get_gemini_api_key()},
++        method="POST",
++    )
++    try:
++        # API Gateway の上限（29 秒）より短く打ち切る
++        with urllib.request.urlopen(request, timeout=25) as response:
++            return json.loads(response.read())
++    except urllib.error.HTTPError as error:
++        # キーはヘッダーにだけあり、エラーの本文には含まれない
++        raise Exception(f"Gemini API HTTP {error.code}: {error.read().decode('utf-8', 'replace')[:300]}")
++
+ # ------------------------------------------------------------
+ # 共有の Bedrock への切り替え
+ # 第 7 回の授業のための一時的な仕組み。最終課題などでは利用不可。
+@@ -188,6 +227,18 @@ def lambda_handler(event, context):
+                     "content": [{"text": msg["content"]}]
+                 })
+ 
++        if GEMINI_SECRET_ARN:
++            response_body = invoke_gemini(messages)
++            print("Gemini response:", json.dumps(response_body, default=str, ensure_ascii=False))
++            candidates = response_body.get("candidates") or []
++            parts = (candidates[0].get("content") or {}).get("parts") if candidates else None
++            if not parts or "text" not in parts[0]:
++                finish = candidates[0].get("finishReason") if candidates else None
++                raise Exception(f"No response content from Gemini (finishReason: {finish})")
++            assistant_response = parts[0]["text"]
++            messages.append({"role": "assistant", "content": assistant_response})
++            return make_response(200, {"success": True, "response": assistant_response, "conversationHistory": messages})
++
+         # invoke_model用のリクエストペイロード
+         request_payload = {
+             "messages": bedrock_messages,
+diff --git a/simplechat/terraform/lambda.tf b/simplechat/terraform/lambda.tf
+index 3d4e8a9..7129aae 100644
+--- a/simplechat/terraform/lambda.tf
++++ b/simplechat/terraform/lambda.tf
+@@ -85,6 +85,7 @@ resource "aws_lambda_function" "chat" {
+     variables = {
+       MODEL_ID                = var.model_id
+       SHARED_BEDROCK_ROLE_ARN = var.shared_bedrock_role_arn
++      GEMINI_SECRET_ARN       = data.aws_secretsmanager_secret.gemini.arn
+     }
+   }
+ 
+@@ -94,3 +95,22 @@ resource "aws_lambda_function" "chat" {
+     aws_cloudwatch_log_group.chat_lambda,
+   ]
+ }
++
++# 第7回 宿題（発展1）: Gemini API のキーは AWS CLI で Secrets Manager に保存しておき、
++# Terraform では名前から ARN を探すだけにする（キーの値は state に入らない）
++data "aws_secretsmanager_secret" "gemini" {
++  name = "simplechat/gemini-api-key"
++}
++
++data "aws_iam_policy_document" "chat_lambda_gemini_secret" {
++  statement {
++    actions   = ["secretsmanager:GetSecretValue"]
++    resources = [data.aws_secretsmanager_secret.gemini.arn]
++  }
++}
++
++resource "aws_iam_role_policy" "chat_lambda_gemini_secret" {
++  name   = "gemini-secret-read"
++  role   = aws_iam_role.chat_lambda.id
++  policy = data.aws_iam_policy_document.chat_lambda_gemini_secret.json
++}
