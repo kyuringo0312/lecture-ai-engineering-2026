@@ -1,0 +1,1073 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_api_gateway_authorizer.cognito will be destroyed
+  - resource "aws_api_gateway_authorizer" "cognito" {
+      - arn                              = "arn:aws:apigateway:us-east-1::/restapis/6doaazeumg/authorizers/griv7y" -> null
+      - authorizer_result_ttl_in_seconds = 300 -> null
+      - id                               = "griv7y" -> null
+      - identity_source                  = "method.request.header.Authorization" -> null
+      - name                             = "simplechat-cognito-authorizer" -> null
+      - provider_arns                    = [
+          - "arn:aws:cognito-idp:us-east-1:<ACCOUNT_ID>:userpool/us-east-1_<POOL_ID>",
+        ] -> null
+      - region                           = "us-east-1" -> null
+      - rest_api_id                      = "6doaazeumg" -> null
+      - type                             = "COGNITO_USER_POOLS" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_deployment.chatbot will be destroyed
+  - resource "aws_api_gateway_deployment" "chatbot" {
+      - created_date = "2026-12-07T04:47:44Z" -> null
+      - id           = "8vulwo" -> null
+      - region       = "us-east-1" -> null
+      - rest_api_id  = "6doaazeumg" -> null
+      - triggers     = {
+          - "redeployment" = "02daff4fe6a118fcc48c131c788265d20cadf6cc"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_api_gateway_gateway_response.cors["DEFAULT_4XX"] will be destroyed
+  - resource "aws_api_gateway_gateway_response" "cors" {
+      - id                  = "aggr-6doaazeumg-DEFAULT_4XX" -> null
+      - region              = "us-east-1" -> null
+      - response_parameters = {
+          - "gatewayresponse.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          - "gatewayresponse.header.Access-Control-Allow-Origin"  = "'*'"
+        } -> null
+      - response_templates  = {
+          - "application/json" = "{\"message\":$context.error.messageString}"
+        } -> null
+      - response_type       = "DEFAULT_4XX" -> null
+      - rest_api_id         = "6doaazeumg" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_api_gateway_gateway_response.cors["DEFAULT_5XX"] will be destroyed
+  - resource "aws_api_gateway_gateway_response" "cors" {
+      - id                  = "aggr-6doaazeumg-DEFAULT_5XX" -> null
+      - region              = "us-east-1" -> null
+      - response_parameters = {
+          - "gatewayresponse.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          - "gatewayresponse.header.Access-Control-Allow-Origin"  = "'*'"
+        } -> null
+      - response_templates  = {
+          - "application/json" = "{\"message\":$context.error.messageString}"
+        } -> null
+      - response_type       = "DEFAULT_5XX" -> null
+      - rest_api_id         = "6doaazeumg" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_api_gateway_integration.chat_post will be destroyed
+  - resource "aws_api_gateway_integration" "chat_post" {
+      - cache_key_parameters    = [] -> null
+      - cache_namespace         = "f8ekk5" -> null
+      - connection_type         = "INTERNET" -> null
+      - http_method             = "POST" -> null
+      - id                      = "agi-6doaazeumg-f8ekk5-POST" -> null
+      - integration_http_method = "POST" -> null
+      - passthrough_behavior    = "WHEN_NO_MATCH" -> null
+      - region                  = "us-east-1" -> null
+      - request_parameters      = {} -> null
+      - request_templates       = {} -> null
+      - resource_id             = "f8ekk5" -> null
+      - response_transfer_mode  = "BUFFERED" -> null
+      - rest_api_id             = "6doaazeumg" -> null
+      - timeout_milliseconds    = 29000 -> null
+      - type                    = "AWS_PROXY" -> null
+      - uri                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live/invocations" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_integration.options["chat"] will be destroyed
+  - resource "aws_api_gateway_integration" "options" {
+      - cache_key_parameters    = [] -> null
+      - cache_namespace         = "f8ekk5" -> null
+      - connection_type         = "INTERNET" -> null
+      - http_method             = "OPTIONS" -> null
+      - id                      = "agi-6doaazeumg-f8ekk5-OPTIONS" -> null
+      - passthrough_behavior    = "WHEN_NO_MATCH" -> null
+      - region                  = "us-east-1" -> null
+      - request_parameters      = {} -> null
+      - request_templates       = {
+          - "application/json" = "{ statusCode: 200 }"
+        } -> null
+      - resource_id             = "f8ekk5" -> null
+      - response_transfer_mode  = "BUFFERED" -> null
+      - rest_api_id             = "6doaazeumg" -> null
+      - timeout_milliseconds    = 29000 -> null
+      - type                    = "MOCK" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_integration.options["root"] will be destroyed
+  - resource "aws_api_gateway_integration" "options" {
+      - cache_key_parameters    = [] -> null
+      - cache_namespace         = "4vslbgd5d1" -> null
+      - connection_type         = "INTERNET" -> null
+      - http_method             = "OPTIONS" -> null
+      - id                      = "agi-6doaazeumg-4vslbgd5d1-OPTIONS" -> null
+      - passthrough_behavior    = "WHEN_NO_MATCH" -> null
+      - region                  = "us-east-1" -> null
+      - request_parameters      = {} -> null
+      - request_templates       = {
+          - "application/json" = "{ statusCode: 200 }"
+        } -> null
+      - resource_id             = "4vslbgd5d1" -> null
+      - response_transfer_mode  = "BUFFERED" -> null
+      - rest_api_id             = "6doaazeumg" -> null
+      - timeout_milliseconds    = 29000 -> null
+      - type                    = "MOCK" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_integration_response.options["chat"] will be destroyed
+  - resource "aws_api_gateway_integration_response" "options" {
+      - http_method         = "OPTIONS" -> null
+      - id                  = "agir-6doaazeumg-f8ekk5-OPTIONS-204" -> null
+      - region              = "us-east-1" -> null
+      - resource_id         = "f8ekk5" -> null
+      - response_parameters = {
+          - "method.response.header.Access-Control-Allow-Credentials" = "'true'"
+          - "method.response.header.Access-Control-Allow-Headers"     = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          - "method.response.header.Access-Control-Allow-Methods"     = "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+          - "method.response.header.Access-Control-Allow-Origin"      = "'*'"
+        } -> null
+      - response_templates  = {} -> null
+      - rest_api_id         = "6doaazeumg" -> null
+      - status_code         = "204" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_integration_response.options["root"] will be destroyed
+  - resource "aws_api_gateway_integration_response" "options" {
+      - http_method         = "OPTIONS" -> null
+      - id                  = "agir-6doaazeumg-4vslbgd5d1-OPTIONS-204" -> null
+      - region              = "us-east-1" -> null
+      - resource_id         = "4vslbgd5d1" -> null
+      - response_parameters = {
+          - "method.response.header.Access-Control-Allow-Credentials" = "'true'"
+          - "method.response.header.Access-Control-Allow-Headers"     = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          - "method.response.header.Access-Control-Allow-Methods"     = "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+          - "method.response.header.Access-Control-Allow-Origin"      = "'*'"
+        } -> null
+      - response_templates  = {} -> null
+      - rest_api_id         = "6doaazeumg" -> null
+      - status_code         = "204" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_method.chat_post will be destroyed
+  - resource "aws_api_gateway_method" "chat_post" {
+      - api_key_required     = false -> null
+      - authorization        = "COGNITO_USER_POOLS" -> null
+      - authorization_scopes = [] -> null
+      - authorizer_id        = "griv7y" -> null
+      - http_method          = "POST" -> null
+      - id                   = "agm-6doaazeumg-f8ekk5-POST" -> null
+      - region               = "us-east-1" -> null
+      - request_models       = {} -> null
+      - request_parameters   = {} -> null
+      - resource_id          = "f8ekk5" -> null
+      - rest_api_id          = "6doaazeumg" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_method.options["chat"] will be destroyed
+  - resource "aws_api_gateway_method" "options" {
+      - api_key_required     = false -> null
+      - authorization        = "NONE" -> null
+      - authorization_scopes = [] -> null
+      - http_method          = "OPTIONS" -> null
+      - id                   = "agm-6doaazeumg-f8ekk5-OPTIONS" -> null
+      - region               = "us-east-1" -> null
+      - request_models       = {} -> null
+      - request_parameters   = {} -> null
+      - resource_id          = "f8ekk5" -> null
+      - rest_api_id          = "6doaazeumg" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_method.options["root"] will be destroyed
+  - resource "aws_api_gateway_method" "options" {
+      - api_key_required     = false -> null
+      - authorization        = "NONE" -> null
+      - authorization_scopes = [] -> null
+      - http_method          = "OPTIONS" -> null
+      - id                   = "agm-6doaazeumg-4vslbgd5d1-OPTIONS" -> null
+      - region               = "us-east-1" -> null
+      - request_models       = {} -> null
+      - request_parameters   = {} -> null
+      - resource_id          = "4vslbgd5d1" -> null
+      - rest_api_id          = "6doaazeumg" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_api_gateway_method_response.options["chat"] will be destroyed
+  - resource "aws_api_gateway_method_response" "options" {
+      - http_method         = "OPTIONS" -> null
+      - id                  = "agmr-6doaazeumg-f8ekk5-OPTIONS-204" -> null
+      - region              = "us-east-1" -> null
+      - resource_id         = "f8ekk5" -> null
+      - response_models     = {} -> null
+      - response_parameters = {
+          - "method.response.header.Access-Control-Allow-Credentials" = true
+          - "method.response.header.Access-Control-Allow-Headers"     = true
+          - "method.response.header.Access-Control-Allow-Methods"     = true
+          - "method.response.header.Access-Control-Allow-Origin"      = true
+        } -> null
+      - rest_api_id         = "6doaazeumg" -> null
+      - status_code         = "204" -> null
+    }
+
+  # aws_api_gateway_method_response.options["root"] will be destroyed
+  - resource "aws_api_gateway_method_response" "options" {
+      - http_method         = "OPTIONS" -> null
+      - id                  = "agmr-6doaazeumg-4vslbgd5d1-OPTIONS-204" -> null
+      - region              = "us-east-1" -> null
+      - resource_id         = "4vslbgd5d1" -> null
+      - response_models     = {} -> null
+      - response_parameters = {
+          - "method.response.header.Access-Control-Allow-Credentials" = true
+          - "method.response.header.Access-Control-Allow-Headers"     = true
+          - "method.response.header.Access-Control-Allow-Methods"     = true
+          - "method.response.header.Access-Control-Allow-Origin"      = true
+        } -> null
+      - rest_api_id         = "6doaazeumg" -> null
+      - status_code         = "204" -> null
+    }
+
+  # aws_api_gateway_resource.chat will be destroyed
+  - resource "aws_api_gateway_resource" "chat" {
+      - id          = "f8ekk5" -> null
+      - parent_id   = "4vslbgd5d1" -> null
+      - path        = "/chat" -> null
+      - path_part   = "chat" -> null
+      - region      = "us-east-1" -> null
+      - rest_api_id = "6doaazeumg" -> null
+    }
+
+  # aws_api_gateway_rest_api.chatbot will be destroyed
+  - resource "aws_api_gateway_rest_api" "chatbot" {
+      - api_key_source               = "HEADER" -> null
+      - arn                          = "arn:aws:apigateway:us-east-1::/restapis/6doaazeumg" -> null
+      - binary_media_types           = [] -> null
+      - created_date                 = "2026-12-07T03:47:15Z" -> null
+      - description                  = "API for Bedrock Converse chatbot" -> null
+      - disable_execute_api_endpoint = false -> null
+      - execution_arn                = "arn:aws:execute-api:us-east-1:<ACCOUNT_ID>:6doaazeumg" -> null
+      - id                           = "6doaazeumg" -> null
+      - name                         = "simplechat-api" -> null
+      - region                       = "us-east-1" -> null
+      - root_resource_id             = "4vslbgd5d1" -> null
+      - security_policy              = "TLS_1_0" -> null
+      - tags                         = {} -> null
+      - tags_all                     = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - endpoint_configuration {
+          - ip_address_type  = "ipv4" -> null
+          - types            = [
+              - "EDGE",
+            ] -> null
+          - vpc_endpoint_ids = [] -> null
+        }
+    }
+
+  # aws_api_gateway_stage.prod will be destroyed
+  - resource "aws_api_gateway_stage" "prod" {
+      - arn                   = "arn:aws:apigateway:us-east-1::/restapis/6doaazeumg/stages/prod" -> null
+      - cache_cluster_enabled = false -> null
+      - deployment_id         = "8vulwo" -> null
+      - execution_arn         = "arn:aws:execute-api:us-east-1:<ACCOUNT_ID>:6doaazeumg/prod" -> null
+      - id                    = "ags-6doaazeumg-prod" -> null
+      - invoke_url            = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod" -> null
+      - region                = "us-east-1" -> null
+      - rest_api_id           = "6doaazeumg" -> null
+      - stage_name            = "prod" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+      - variables             = {} -> null
+      - xray_tracing_enabled  = false -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # aws_cloudfront_distribution.website will be destroyed
+  - resource "aws_cloudfront_distribution" "website" {
+      - aliases                         = [] -> null
+      - arn                             = "arn:aws:cloudfront::<ACCOUNT_ID>:distribution/E5CSVNCD1U97R" -> null
+      - caller_reference                = "terraform-<ACCOUNT_ID><ACCOUNT_ID>01" -> null
+      - comment                         = "simplechat frontend" -> null
+      - default_root_object             = "index.html" -> null
+      - domain_name                     = "<CF_DOMAIN>.cloudfront.net" -> null
+      - enabled                         = true -> null
+      - etag                            = "E23ZP02F085DFQ" -> null
+      - hosted_zone_id                  = "Z2FDTNDATAQYW2" -> null
+      - http_version                    = "http2" -> null
+      - id                              = "E5CSVNCD1U97R" -> null
+      - in_progress_validation_batches  = 0 -> null
+      - is_ipv6_enabled                 = true -> null
+      - last_modified_time              = "2026-12-07 03:47:20.315 +0000 UTC" -> null
+      - logging_v1_enabled              = false -> null
+      - price_class                     = "PriceClass_All" -> null
+      - retain_on_delete                = false -> null
+      - staging                         = false -> null
+      - status                          = "Deployed" -> null
+      - tags                            = {} -> null
+      - tags_all                        = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+      - trusted_key_groups              = [
+          - {
+              - enabled = false
+              - items   = []
+            },
+        ] -> null
+      - trusted_signers                 = [
+          - {
+              - enabled = false
+              - items   = []
+            },
+        ] -> null
+      - wait_for_deployment             = true -> null
+        # (3 unchanged attributes hidden)
+
+      - custom_error_response {
+          - error_caching_min_ttl = 0 -> null
+          - error_code            = 403 -> null
+          - response_code         = 200 -> null
+          - response_page_path    = "/index.html" -> null
+        }
+      - custom_error_response {
+          - error_caching_min_ttl = 0 -> null
+          - error_code            = 404 -> null
+          - response_code         = 200 -> null
+          - response_page_path    = "/index.html" -> null
+        }
+
+      - default_cache_behavior {
+          - allowed_methods            = [
+              - "GET",
+              - "HEAD",
+              - "OPTIONS",
+            ] -> null
+          - cache_policy_id            = "658327ea-f89d-4fab-a63d-7e88639e58f6" -> null
+          - cached_methods             = [
+              - "GET",
+              - "HEAD",
+              - "OPTIONS",
+            ] -> null
+          - compress                   = true -> null
+          - default_ttl                = 0 -> null
+          - max_ttl                    = 0 -> null
+          - min_ttl                    = 0 -> null
+          - response_headers_policy_id = "67f7725c-6f97-4210-82d7-5512b31e9d03" -> null
+          - smooth_streaming           = false -> null
+          - target_origin_id           = "s3-website" -> null
+          - trusted_key_groups         = [] -> null
+          - trusted_signers            = [] -> null
+          - viewer_protocol_policy     = "redirect-to-https" -> null
+            # (3 unchanged attributes hidden)
+
+          - grpc_config {
+              - enabled = false -> null
+            }
+        }
+
+      - origin {
+          - connection_attempts         = 3 -> null
+          - connection_timeout          = 10 -> null
+          - domain_name                 = "simplechat-web-fce48a02414abde54578c205ab.s3.us-east-1.amazonaws.com" -> null
+          - origin_access_control_id    = "E3T2V8C3WNC4ZY" -> null
+          - origin_id                   = "s3-website" -> null
+          - response_completion_timeout = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - restrictions {
+          - geo_restriction {
+              - locations        = [] -> null
+              - restriction_type = "none" -> null
+            }
+        }
+
+      - viewer_certificate {
+          - cloudfront_default_certificate = true -> null
+          - minimum_protocol_version       = "TLSv1" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # aws_cloudfront_origin_access_control.website will be destroyed
+  - resource "aws_cloudfront_origin_access_control" "website" {
+      - arn                               = "arn:aws:cloudfront::<ACCOUNT_ID>:origin-access-control/E3T2V8C3WNC4ZY" -> null
+      - description                       = "OAC for simplechat website bucket" -> null
+      - etag                              = "ETVPDKIKX0DER" -> null
+      - id                                = "E3T2V8C3WNC4ZY" -> null
+      - name                              = "simplechat-oac-<ACCOUNT_ID>" -> null
+      - origin_access_control_origin_type = "s3" -> null
+      - signing_behavior                  = "always" -> null
+      - signing_protocol                  = "sigv4" -> null
+    }
+
+  # aws_cloudwatch_log_group.chat_lambda will be destroyed
+  - resource "aws_cloudwatch_log_group" "chat_lambda" {
+      - arn                         = "arn:aws:logs:us-east-1:<ACCOUNT_ID>:log-group:/aws/lambda/simplechat-chat" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/aws/lambda/simplechat-chat" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/aws/lambda/simplechat-chat" -> null
+      - region                      = "us-east-1" -> null
+      - retention_in_days           = 7 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cognito_user.allowed[0] will be destroyed
+  - resource "aws_cognito_user" "allowed" {
+      - attributes               = {
+          - "email"          = "<EMAIL>"
+          - "email_verified" = "true"
+          - "sub"            = "d4f88458-8001-70c0-d0b2-2b8feed4ab33"
+        } -> null
+      - creation_date            = "2026-12-07T03:47:17Z" -> null
+      - desired_delivery_mediums = [
+          - "EMAIL",
+        ] -> null
+      - enabled                  = true -> null
+      - id                       = "us-east-1_<POOL_ID>/<EMAIL>" -> null
+      - last_modified_date       = "2026-12-07T03:59:28Z" -> null
+      - mfa_setting_list         = [] -> null
+      - region                   = "us-east-1" -> null
+      - status                   = "CONFIRMED" -> null
+      - sub                      = "d4f88458-8001-70c0-d0b2-2b8feed4ab33" -> null
+      - user_pool_id             = "us-east-1_<POOL_ID>" -> null
+      - username                 = "<EMAIL>" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_cognito_user_pool.chatbot will be destroyed
+  - resource "aws_cognito_user_pool" "chatbot" {
+      - arn                        = "arn:aws:cognito-idp:us-east-1:<ACCOUNT_ID>:userpool/us-east-1_<POOL_ID>" -> null
+      - auto_verified_attributes   = [
+          - "email",
+        ] -> null
+      - creation_date              = "2026-12-07T03:47:16Z" -> null
+      - deletion_protection        = "INACTIVE" -> null
+      - email_verification_message = "The verification code to your new account is {####}" -> null
+      - email_verification_subject = "Verify your new account" -> null
+      - endpoint                   = "cognito-idp.us-east-1.amazonaws.com/us-east-1_<POOL_ID>" -> null
+      - estimated_number_of_users  = 1 -> null
+      - id                         = "us-east-1_<POOL_ID>" -> null
+      - last_modified_date         = "2026-12-07T03:47:16Z" -> null
+      - mfa_configuration          = "OFF" -> null
+      - name                       = "simplechat-user-pool" -> null
+      - region                     = "us-east-1" -> null
+      - tags                       = {} -> null
+      - tags_all                   = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+      - user_pool_tier             = "ESSENTIALS" -> null
+      - username_attributes        = [
+          - "email",
+        ] -> null
+        # (4 unchanged attributes hidden)
+
+      - account_recovery_setting {
+          - recovery_mechanism {
+              - name     = "verified_email" -> null
+              - priority = 1 -> null
+            }
+        }
+
+      - admin_create_user_config {
+          - allow_admin_create_user_only = true -> null
+
+          - invite_message_template {
+              - email_message = "Your username is {username} and temporary password is {####}" -> null
+              - email_subject = "simplechat: temporary password" -> null
+              - sms_message   = "Your username is {username} and temporary password is {####}" -> null
+            }
+        }
+
+      - email_configuration {
+          - email_sending_account  = "COGNITO_DEFAULT" -> null
+            # (4 unchanged attributes hidden)
+        }
+
+      - password_policy {
+          - minimum_length                   = 8 -> null
+          - password_history_size            = 0 -> null
+          - require_lowercase                = true -> null
+          - require_numbers                  = true -> null
+          - require_symbols                  = false -> null
+          - require_uppercase                = true -> null
+          - temporary_password_validity_days = 7 -> null
+        }
+
+      - schema {
+          - attribute_data_type      = "String" -> null
+          - developer_only_attribute = false -> null
+          - mutable                  = true -> null
+          - name                     = "email" -> null
+          - required                 = true -> null
+
+          - string_attribute_constraints {
+              - max_length = "2048" -> null
+              - min_length = "0" -> null
+            }
+        }
+
+      - sign_in_policy {
+          - allowed_first_auth_factors = [
+              - "PASSWORD",
+            ] -> null
+        }
+
+      - user_attribute_update_settings {
+          - attributes_require_verification_before_update = [
+              - "email",
+            ] -> null
+        }
+
+      - verification_message_template {
+          - default_email_option  = "CONFIRM_WITH_CODE" -> null
+          - email_message         = "The verification code to your new account is {####}" -> null
+          - email_subject         = "Verify your new account" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # aws_cognito_user_pool_client.chatbot will be destroyed
+  - resource "aws_cognito_user_pool_client" "chatbot" {
+      - access_token_validity                         = 0 -> null
+      - allowed_oauth_flows                           = [] -> null
+      - allowed_oauth_flows_user_pool_client          = false -> null
+      - allowed_oauth_scopes                          = [] -> null
+      - auth_session_validity                         = 3 -> null
+      - callback_urls                                 = [] -> null
+      - enable_propagate_additional_user_context_data = false -> null
+      - enable_token_revocation                       = true -> null
+      - explicit_auth_flows                           = [
+          - "ALLOW_REFRESH_TOKEN_AUTH",
+          - "ALLOW_USER_SRP_AUTH",
+        ] -> null
+      - generate_secret                               = false -> null
+      - id                                            = "5n4hs6idkh4rmcf2ijt1p8o52r" -> null
+      - id_token_validity                             = 0 -> null
+      - logout_urls                                   = [] -> null
+      - name                                          = "simplechat-client" -> null
+      - prevent_user_existence_errors                 = "ENABLED" -> null
+      - read_attributes                               = [
+          - "email",
+          - "email_verified",
+          - "name",
+          - "phone_number",
+        ] -> null
+      - refresh_token_validity                        = 30 -> null
+      - region                                        = "us-east-1" -> null
+      - supported_identity_providers                  = [
+          - "COGNITO",
+        ] -> null
+      - user_pool_id                                  = "us-east-1_<POOL_ID>" -> null
+      - write_attributes                              = [
+          - "email",
+          - "name",
+          - "phone_number",
+        ] -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.chat_lambda will be destroyed
+  - resource "aws_iam_role" "chat_lambda" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-chat-lambda-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-07T03:47:15Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "simplechat-chat-lambda-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "simplechat-chat-lambda-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+      - unique_id             = "AROAYZT2S6JWZTISYQH3V" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "bedrock-invoke" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "bedrock:InvokeModelWithResponseStream",
+                              - "bedrock:InvokeModel",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = "sts:AssumeRole"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.chat_lambda_bedrock will be destroyed
+  - resource "aws_iam_role_policy" "chat_lambda_bedrock" {
+      - id          = "simplechat-chat-lambda-role:bedrock-invoke" -> null
+      - name        = "bedrock-invoke" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "bedrock:InvokeModelWithResponseStream",
+                          - "bedrock:InvokeModel",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = "sts:AssumeRole"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "simplechat-chat-lambda-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.chat_lambda_basic will be destroyed
+  - resource "aws_iam_role_policy_attachment" "chat_lambda_basic" {
+      - id         = "simplechat-chat-lambda-role/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole" -> null
+      - role       = "simplechat-chat-lambda-role" -> null
+    }
+
+  # aws_lambda_alias.live will be destroyed
+  - resource "aws_lambda_alias" "live" {
+      - arn              = "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live" -> null
+      - function_name    = "simplechat-chat" -> null
+      - function_version = "1" -> null
+      - id               = "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live" -> null
+      - invoke_arn       = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:live/invocations" -> null
+      - name             = "live" -> null
+      - region           = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_lambda_function.chat will be destroyed
+  - resource "aws_lambda_function" "chat" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat" -> null
+      - code_sha256                    = "fxEaK+TODH66Mucyic8UJI9MraFJcCCD3bbE8RyD9AE=" -> null
+      - filename                       = "./.build/chat_lambda.zip" -> null
+      - function_name                  = "simplechat-chat" -> null
+      - handler                        = "index.lambda_handler" -> null
+      - id                             = "simplechat-chat" -> null
+      - invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat/invocations" -> null
+      - last_modified                  = "2026-12-07T04:58:00.000+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 128 -> null
+      - package_type                   = "Zip" -> null
+      - publish                        = true -> null
+      - qualified_arn                  = "arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:3" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat:3/invocations" -> null
+      - region                         = "us-east-1" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - response_streaming_invoke_arn  = "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:<ACCOUNT_ID>:function:simplechat-chat/response-streaming-invocations" -> null
+      - role                           = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-chat-lambda-role" -> null
+      - runtime                        = "python3.14" -> null
+      - skip_destroy                   = false -> null
+      - source_code_hash               = "fxEaK+TODH66Mucyic8UJI9MraFJcCCD3bbE8RyD9AE=" -> null
+      - source_code_size               = 4172 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+      - timeout                        = 30 -> null
+      - version                        = "3" -> null
+        # (7 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              - "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/simplechat-chat" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+    }
+
+  # aws_lambda_permission.api_gateway will be destroyed
+  - resource "aws_lambda_permission" "api_gateway" {
+      - action              = "lambda:InvokeFunction" -> null
+      - function_name       = "simplechat-chat" -> null
+      - id                  = "AllowAPIGatewayInvoke" -> null
+      - principal           = "apigateway.amazonaws.com" -> null
+      - qualifier           = "live" -> null
+      - region              = "us-east-1" -> null
+      - source_arn          = "arn:aws:execute-api:us-east-1:<ACCOUNT_ID>:6doaazeumg/*/POST/chat" -> null
+      - statement_id        = "AllowAPIGatewayInvoke" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.website will be destroyed
+  - resource "aws_s3_bucket" "website" {
+      - arn                         = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab" -> null
+      - bucket                      = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - bucket_domain_name          = "simplechat-web-fce48a02414abde54578c205ab.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_prefix               = "simplechat-web-" -> null
+      - bucket_region               = "us-east-1" -> null
+      - bucket_regional_domain_name = "simplechat-web-fce48a02414abde54578c205ab.s3.us-east-1.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z3AQBSTGFYJSTF" -> null
+      - id                          = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - object_lock_enabled         = false -> null
+      - policy                      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:GetObject"
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceArn" = "arn:aws:cloudfront::<ACCOUNT_ID>:distribution/E5CSVNCD1U97R"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "cloudfront.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab/*"
+                      - Sid       = "AllowCloudFrontServicePrincipalReadOnly"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region                      = "us-east-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (1 unchanged attribute hidden)
+
+      - cors_rule {
+          - allowed_headers = [
+              - "*",
+            ] -> null
+          - allowed_methods = [
+              - "GET",
+              - "HEAD",
+            ] -> null
+          - allowed_origins = [
+              - "*",
+            ] -> null
+          - expose_headers  = [] -> null
+          - max_age_seconds = 3000 -> null
+        }
+
+      - grant {
+          - id          = "9266a05387f96e749c97c878c3ca704211fcfd1a7858c926dd589e84771946b6" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_cors_configuration.website will be destroyed
+  - resource "aws_s3_bucket_cors_configuration" "website" {
+      - bucket                = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - id                    = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - region                = "us-east-1" -> null
+        # (1 unchanged attribute hidden)
+
+      - cors_rule {
+          - allowed_headers = [
+              - "*",
+            ] -> null
+          - allowed_methods = [
+              - "GET",
+              - "HEAD",
+            ] -> null
+          - allowed_origins = [
+              - "*",
+            ] -> null
+          - expose_headers  = [] -> null
+            id              = null
+          - max_age_seconds = 3000 -> null
+        }
+    }
+
+  # aws_s3_bucket_policy.website will be destroyed
+  - resource "aws_s3_bucket_policy" "website" {
+      - bucket = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - id     = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - policy = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "s3:GetObject"
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceArn" = "arn:aws:cloudfront::<ACCOUNT_ID>:distribution/E5CSVNCD1U97R"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "cloudfront.amazonaws.com"
+                        }
+                      - Resource  = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab/*"
+                      - Sid       = "AllowCloudFrontServicePrincipalReadOnly"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - region = "us-east-1" -> null
+    }
+
+  # aws_s3_bucket_public_access_block.website will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "website" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - id                      = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - ignore_public_acls      = true -> null
+      - region                  = "us-east-1" -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_s3_object.config_js will be destroyed
+  - resource "aws_s3_object" "config_js" {
+      - arn                           = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab/config.js" -> null
+      - bucket                        = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - bucket_key_enabled            = false -> null
+      - cache_control                 = "no-cache" -> null
+      - content                       = <<-EOT
+            window.REACT_APP_CONFIG = {
+              apiEndpoint: "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/chat",
+              userPoolId: "us-east-1_<POOL_ID>",
+              userPoolClientId: "5n4hs6idkh4rmcf2ijt1p8o52r",
+              region: "us-east-1"
+            };
+        EOT -> null
+      - content_type                  = "application/javascript" -> null
+      - etag                          = "234699a0827567fd5b803735d99a57f3" -> null
+      - force_destroy                 = false -> null
+      - id                            = "simplechat-web-fce48a02414abde54578c205ab/config.js" -> null
+      - key                           = "config.js" -> null
+      - metadata                      = {} -> null
+      - region                        = "us-east-1" -> null
+      - server_side_encryption        = "AES256" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (13 unchanged attributes hidden)
+    }
+
+  # aws_s3_object.frontend["assets/index-CcxwEGk7.css"] will be destroyed
+  - resource "aws_s3_object" "frontend" {
+      - arn                           = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab/assets/index-CcxwEGk7.css" -> null
+      - bucket                        = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - bucket_key_enabled            = false -> null
+      - content_type                  = "text/css" -> null
+      - etag                          = "af67ed714e0704e97e2ef2475b40ab1b" -> null
+      - force_destroy                 = false -> null
+      - id                            = "simplechat-web-fce48a02414abde54578c205ab/assets/index-CcxwEGk7.css" -> null
+      - key                           = "assets/index-CcxwEGk7.css" -> null
+      - metadata                      = {} -> null
+      - region                        = "us-east-1" -> null
+      - server_side_encryption        = "AES256" -> null
+      - source                        = "./../frontend/build/assets/index-CcxwEGk7.css" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_s3_object.frontend["assets/index-Y9S7VBKr.js"] will be destroyed
+  - resource "aws_s3_object" "frontend" {
+      - arn                           = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab/assets/index-Y9S7VBKr.js" -> null
+      - bucket                        = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - bucket_key_enabled            = false -> null
+      - content_type                  = "application/javascript" -> null
+      - etag                          = "799bd69ef2ea4fdfcf849ec9ffedbb96" -> null
+      - force_destroy                 = false -> null
+      - id                            = "simplechat-web-fce48a02414abde54578c205ab/assets/index-Y9S7VBKr.js" -> null
+      - key                           = "assets/index-Y9S7VBKr.js" -> null
+      - metadata                      = {} -> null
+      - region                        = "us-east-1" -> null
+      - server_side_encryption        = "AES256" -> null
+      - source                        = "./../frontend/build/assets/index-Y9S7VBKr.js" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_s3_object.index_html will be destroyed
+  - resource "aws_s3_object" "index_html" {
+      - arn                           = "arn:aws:s3:::simplechat-web-fce48a02414abde54578c205ab/index.html" -> null
+      - bucket                        = "simplechat-web-fce48a02414abde54578c205ab" -> null
+      - bucket_key_enabled            = false -> null
+      - cache_control                 = "no-cache" -> null
+      - content                       = <<-EOT
+            <!DOCTYPE html>
+            <html lang="ja">
+              <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <meta name="theme-color" content="#000000" />
+                <meta
+                  name="description"
+                  content="Amazon Bedrock を使用したチャットボットアプリケーション"
+                />
+                <title>Bedrock チャットボット</title>
+                <!-- デプロイ時に、Terraform がここに config.js（API の URL など）を読み込むタグを差し込む -->
+                <script type="module" crossorigin src="/assets/index-Y9S7VBKr.js"></script>
+                <link rel="stylesheet" crossorigin href="/assets/index-CcxwEGk7.css">
+              <script src="/config.js"></script></head>
+              <body>
+                <noscript>このアプリを実行するには、JavaScriptを有効にする必要があります。</noscript>
+                <div id="root"></div>
+              </body>
+            </html>
+        EOT -> null
+      - content_type                  = "text/html" -> null
+      - etag                          = "a6e619fd09ef76a712eb8d10a8f60803" -> null
+      - force_destroy                 = false -> null
+      - id                            = "simplechat-web-fce48a02414abde54578c205ab/index.html" -> null
+      - key                           = "index.html" -> null
+      - metadata                      = {} -> null
+      - region                        = "us-east-1" -> null
+      - server_side_encryption        = "AES256" -> null
+      - storage_class                 = "STANDARD" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Environment" = "Dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "simplechat"
+        } -> null
+        # (13 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 37 to destroy.
+
+Changes to Outputs:
+  - api_gateway_url            = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/" -> null
+  - aws_account_id             = "<ACCOUNT_ID>" -> null
+  - aws_region                 = "us-east-1" -> null
+  - chat_api_endpoint          = "https://<API_ID>.execute-api.us-east-1.amazonaws.com/prod/chat" -> null
+  - chat_lambda_function_name  = "simplechat-chat" -> null
+  - chat_lambda_latest_version = "3" -> null
+  - cloudfront_distribution_id = "E5CSVNCD1U97R" -> null
+  - cloudfront_url             = "https://<CF_DOMAIN>.cloudfront.net" -> null
+  - model_id                   = "us.amazon.nova-lite-v1:0" -> null
+  - user_pool_client_id        = "5n4hs6idkh4rmcf2ijt1p8o52r" -> null
+  - user_pool_id               = "us-east-1_<POOL_ID>" -> null
+  - website_bucket_name        = "simplechat-web-fce48a02414abde54578c205ab" -> null

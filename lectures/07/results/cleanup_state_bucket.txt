@@ -1,0 +1,4 @@
+state に管理中のリソースはありません。
+Versions: 45 件を削除しました。
+DeleteMarkers: 29 件を削除しました。
+バケット simplechat-tfstate-<ACCOUNT_ID>-us-east-1 を削除しました。

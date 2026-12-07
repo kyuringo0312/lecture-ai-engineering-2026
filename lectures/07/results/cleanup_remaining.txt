@@ -1,0 +1,7 @@
+Lambda: 0
+API Gateway: 0
+Cognito: 0
+CloudFront: 0
+S3: 0
+CloudWatch Logs: 0
+Secrets Manager: 0
