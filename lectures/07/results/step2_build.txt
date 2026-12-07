@@ -1,0 +1,4 @@
+build/assets/index-CcxwEGk7.css  316.04 kB │ gzip:  31.11 kB
+build/assets/index-Y9S7VBKr.js   784.12 kB │ gzip: 219.42 kB
+
+✓ built in 1.43s

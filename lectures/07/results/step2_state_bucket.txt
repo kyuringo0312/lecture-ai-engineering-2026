@@ -1,0 +1,16 @@
+AWS アカウント : <ACCOUNT_ID>
+実行ロール     : arn:aws:sts::<ACCOUNT_ID>:assumed-role/AWSReservedSSO_Student_42f163fa547ff044/（セッション名は省略）
+リージョン     : us-east-1
+state バケット : simplechat-tfstate-<ACCOUNT_ID>-us-east-1
+
+バケットを作成します。
+
+完了しました。terraform/backend.hcl を作成しました:
+bucket       = "simplechat-tfstate-<ACCOUNT_ID>-us-east-1"
+key          = "simplechat/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true
+
+次に、terraform ディレクトリで次のコマンドを実行してください:
+  terraform init -backend-config=backend.hcl
