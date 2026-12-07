@@ -1,0 +1,4 @@
+aws_region = "us-east-1"
+chat_lambda_function_name = "simplechat-chat"
+cloudfront_distribution_id = "E5CSVNCD1U97R"
+model_id = "us.amazon.nova-lite-v1:0"
