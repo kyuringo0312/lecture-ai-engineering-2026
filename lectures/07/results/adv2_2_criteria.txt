@@ -1,0 +1,4 @@
+発展2-2 の Green と判断の基準（AI に作業させる前に人が決める）
+- Green の変更：index.py の maxTokens を 512 → 16 にする（model_id は Blue と同じ nova-lite に戻す）
+- 基準：エラーが 0 件／応答時間が Blue の 2 倍を超えない／回答が途中で切れない（ログの stopReason が max_tokens でない）
+- Green の呼び出しが 3 回未満なら 30 回追加して判断する
