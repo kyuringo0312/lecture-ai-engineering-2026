@@ -34,7 +34,14 @@ EXPERIMENT = "lec08-gate"
 
 # 回答の中の出典「第N回・PDF p.N」。N（回）を取り出す
 CITATION = re.compile(r"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*p\.?\s*\d+")
-CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回"}
+# 第8回 宿題（実装）: 1 つの出典の、回とページの並び。「第2回・PDF p.51, p.52」「p.51・52」「p.51-53」のどれも拾う。
+# p. の付かない数字は、直後が区切りか閉じ括弧か行末のときだけページとみなす（「p.51、2つの方法」の 2 は拾わない）
+_PAGE = r"p{1,2}\.?\s*\d+(?:\s*[-–〜~]\s*(?:p\.?\s*)?\d+)?"
+_BARE_PAGE = r"\d+(?:\s*[-–〜~]\s*\d+)?(?=\s*(?:[)）\]」,、，・･。.;；]|$))"
+CITATION_PAGES = re.compile(
+    rf"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*({_PAGE}(?:\s*[,、，・･]\s*(?:PDF\s*)?(?:{_PAGE}|{_BARE_PAGE}))*)", re.MULTILINE)
+CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回",
+               "cited_pages_retrieved": "出典のページ"}
 
 # 答えを決めるもの（モデル・指示・参照データ・行動・物差し）と、run に記録する項目の対応
 CATEGORIES = {
@@ -150,6 +157,15 @@ def stage0(current: dict, baseline: dict | None) -> bool:
 
 
 # ---------------------------------------------------------------- 段階1
+def cited_pages(answer: str) -> set[tuple[int, int]]:
+    """回答の出典から (回, ページ) を取り出す。「p.51-53」は 51・52・53 に広げる。"""
+    pages = set()
+    for lecture, listed in CITATION_PAGES.findall(answer):
+        for first, last in re.findall(r"(\d+)(?:\s*[-–〜~]\s*(?:p\.?\s*)?(\d+))?", listed):
+            pages |= {(int(lecture), n) for n in range(int(first), int(last or first) + 1)}
+    return pages
+
+
 def check_answer(answer: str, called: list[str], search_errors: list[str], expect_lecture: int,
                  retrieved: set[tuple[int, int]]) -> dict:
     """ルールで判定する。どれも LLM を呼ばずに決まる。
@@ -157,12 +173,13 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
     retrieved は、検索で取得したページの (回, ページ) の集まり。例: {(2, 51), (2, 52)}
     """
     cited = {int(n) for n in CITATION.findall(answer)}
-    # TODO(第8回 宿題・実装): 回答に書いたページが retrieved に含まれるかを確かめるルールを足そう
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
+        # 第8回 宿題（実装）: 出典に書いたページは、すべてこの質問で検索したページか（出典がないことは citation で見る）
+        "cited_pages_retrieved": cited_pages(answer) <= retrieved,
     }
 
 
@@ -230,6 +247,9 @@ def print_case(r: dict) -> None:
     if not r["passed"]:
         for error in r["search_errors"]:
             print(f"      検索のエラー: {error}")
+        if not r["checks"]["cited_pages_retrieved"]:
+            unseen = sorted(cited_pages(r["answer"]) - {tuple(page) for page in r["retrieved"]})
+            print("      検索していない出典: " + "、".join(f"第{n}回 p.{page}" for n, page in unseen))
         print(f"      回答の冒頭: {r['answer'][:80].replace(chr(10), ' ')}…")
 
 
