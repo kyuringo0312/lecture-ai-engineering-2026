@@ -1,0 +1,20 @@
+## 条件（Parameters）で値が違うもの: STEP1 / 予備モデル
+- git_commit: 0992e93 / de949c7
+- model: gemini-3.5-flash-lite / gemini-3.1-flash-lite
+- model_version: gemini-3.5-flash-lite / gemini-3.1-flash-lite
+- repeat: 1 / 3
+## 結果（Metrics）
+- citation_rate: 1.0 / 1.0
+- citation_rate_std: None / 0.0
+- cost_usd: 0.0035965 / 0.007912
+- expected_lecture_rate: 1.0 / 1.0
+- input_tokens: 6930.0 / 20440.0
+- latency_sec: 2.2466666666666666 / 4.917777777777777
+- latency_sec_max: 3.17 / 5.89
+- latency_sec_median: 2.03 / 5.26
+- output_tokens: 607.0 / 1868.0
+- pass_rate: 1.0 / 1.0
+- pass_rate_std: None / 0.0
+- requests_per_question: 2.0 / 2.0
+- search_error_rate: 0.0 / 0.0
+- searches_per_question: 1.0 / 1.0
