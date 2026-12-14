@@ -34,12 +34,13 @@ EXPERIMENT = "lec08-gate"
 
 # 回答の中の出典「第N回・PDF p.N」。N（回）を取り出す
 CITATION = re.compile(r"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*p\.?\s*\d+")
-# 第8回 宿題（実装）: 1 つの出典の、回とページの並び。「第2回・PDF p.51, p.52」「p.51・52」「p.51-53」のどれも拾う。
+# 第8回 宿題（実装）: 1 つの出典の、回とページの並び。「第2回・PDF p.51, p.52」「p.51・52」「p.51 と p.52」「p.51-53」のどれも拾う。
 # p. の付かない数字は、直後が区切りか閉じ括弧か行末のときだけページとみなす（「p.51、2つの方法」の 2 は拾わない）
 _PAGE = r"p{1,2}\.?\s*\d+(?:\s*[-–〜~]\s*(?:p\.?\s*)?\d+)?"
 _BARE_PAGE = r"\d+(?:\s*[-–〜~]\s*\d+)?(?=\s*(?:[)）\]」,、，・･。.;；]|$))"
+_JOIN = r"(?:[,、，・･&＆]|と|および|及び|、?\s*ならびに)"
 CITATION_PAGES = re.compile(
-    rf"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*({_PAGE}(?:\s*[,、，・･]\s*(?:PDF\s*)?(?:{_PAGE}|{_BARE_PAGE}))*)", re.MULTILINE)
+    rf"第\s*(\d+)\s*回\s*[・･、,]?\s*PDF\s*({_PAGE}(?:\s*{_JOIN}\s*(?:PDF\s*)?(?:{_PAGE}|{_BARE_PAGE}))*)", re.MULTILINE)
 CHECK_NAMES = {"citation": "出典", "searched": "検索", "no_search_error": "検索エラーなし", "expected_lecture": "根拠の回",
                "cited_pages_retrieved": "出典のページ"}
 
