@@ -1,0 +1,35 @@
+## 条件（Parameters）で値が違うもの: STEP1 / 出典の指示なし
+- git_dirty: False / True
+- instructions_sha: b922c00126d0 / f5b3ae3f5037
+## 結果（Metrics）
+- citation_rate: 1.0 / 0.0
+- cost_usd: 0.0035965 / 0.0033139
+- expected_lecture_rate: 1.0 / 0.0
+- input_tokens: 6930.0 / 6713.0
+- latency_sec: 2.2466666666666666 / 1.9000000000000001
+- latency_sec_max: 3.17 / 2.06
+- latency_sec_median: 2.03 / 1.84
+- output_tokens: 607.0 / 520.0
+- pass_rate: 1.0 / 0.0
+- requests_per_question: 2.0 / 2.0
+- search_error_rate: 0.0 / 0.0
+- searches_per_question: 1.0 / 1.0
+## 出典の指示なし のトレース
+- trace
+    Agent.run_sync  1.84 秒
+    Agent.run  1.82 秒
+    GoogleModel.request  0.56 秒
+    search_materials  0.43 秒  検索結果の (回, ページ): [('3', '12'), ('3', '21'), ('3', '4')]
+    GoogleModel.request  0.82 秒
+- trace
+    Agent.run_sync  1.80 秒
+    Agent.run  1.78 秒
+    GoogleModel.request  0.36 秒
+    search_materials  0.44 秒  検索結果の (回, ページ): [('2', '51'), ('2', '52'), ('2', '60')]
+    GoogleModel.request  0.96 秒
+- trace
+    Agent.run_sync  2.06 秒
+    Agent.run  2.01 秒
+    GoogleModel.request  0.45 秒
+    search_materials  0.43 秒  検索結果の (回, ページ): [('1', '34'), ('1', '51'), ('1', '54')]
+    GoogleModel.request  1.11 秒
